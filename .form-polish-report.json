@@ -1,0 +1,13 @@
+{
+  "entities": {
+    "Einträge": {
+      "placeholders_set": 6,
+      "defaults_keys": [
+        "datum",
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur Text-, Datums- und Auswahlfelder ohne numerische Berechnung gibt."
+    }
+  }
+}

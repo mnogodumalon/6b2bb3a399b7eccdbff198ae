@@ -1,0 +1,22 @@
+{
+  "pages": {
+    "en": {
+      "Alles erledigt — stark!": "All done — great job!",
+      "Als erledigt markieren": "Mark as done",
+      "Einträge je Kategorie": "Entries by category",
+      "Erledigt": "Done",
+      "Ersten Eintrag anlegen": "Create first entry",
+      "Kategorie": "Category",
+      "Lege deinen ersten Eintrag an.": "Create your first entry.",
+      "Neuer Eintrag": "New entry",
+      "Nichts offen — alles erledigt.": "Nothing open — all done.",
+      "Noch keine Einträge — halte deine erste Notiz oder Aufgabe fest.": "No entries yet — capture your first note or task.",
+      "Ohne Titel": "Untitled",
+      "Zuletzt angelegt": "Last created",
+      "{0} offen — zuletzt angelegt: {1}.": "{0} open — last created: {1}.",
+      "{0} war am {1} fällig — {2} sind noch offen.": "{0} was due on {1} — {2} still open.",
+      "Überfällig": "Overdue"
+    }
+  },
+  "v": 1
+}

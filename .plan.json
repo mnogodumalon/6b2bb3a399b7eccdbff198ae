@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Wunsch „123123“ nennt keine konkrete Anforderung. Ich baue deshalb eine einfache Notiz- und Eintragsverwaltung: Einträge mit Titel, Datum, Kategorie, Status, Beschreibung und Kontaktdaten. Der Status geht von Offen über In Bearbeitung bis Erledigt. Die Übersicht zeigt offene Einträge und die zuletzt angelegten.",
+    "outside_users": [],
+    "roles": [
+      "Team mit Login"
+    ],
+    "main_tasks": [
+      "Einträge erfassen",
+      "Einträge nach Status und Kategorie verfolgen",
+      "Einträge als erledigt markieren"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Team mit Login",
+        "role": "standard",
+        "apps": [
+          "eintraege"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "eintrag-erfassen",
+      "label": {
+        "de": "Eintrag erfassen",
+        "en": "Record entry"
+      },
+      "description": "Einen neuen Eintrag mit Titel, Datum, Kategorie und optionalen Kontaktdaten anlegen. Der Status startet automatisch auf Offen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "eintraege",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "titel": "user",
+            "datum": "user",
+            "kategorie": "user",
+            "beschreibung": "user",
+            "kontakt_vorname": "user",
+            "kontakt_nachname": "user",
+            "kontakt_email": "user",
+            "status": "fixed:offen"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `eintrag-erfassen` — Eintrag erfassen\nEinen neuen Eintrag mit Titel, Datum, Kategorie und optionalen Kontaktdaten anlegen. Der Status startet automatisch auf Offen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useEintragErfassenFlow } from '@/lib/journey/flows/EintragErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Titel, Datum und Kategorie eingeben\n2. Beschreibung und Kontaktdaten ergänzen\n3. Eintrag speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `eintraege`:\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `datum`: the user enters it (bind it through the layer: form.field/…)\n    - `kategorie`: the user enters it (bind it through the layer: form.field/…)\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n    - `kontakt_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `kontakt_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `kontakt_email`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `offen` — set it in the plan step's values, never ask\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Anlegen“ sets status=offen; „Anlegen und in Bearbeitung setzen“ sets status=in_bearbeitung\n- shows: `eintraege.titel`, `eintraege.status`\n- next flows to offer: `eintrag-erledigen`\n\n## Never write these — another flow or a tool owns them\n"
+    },
+    {
+      "slug": "eintrag-erledigen",
+      "label": {
+        "de": "Eintrag erledigen",
+        "en": "Complete entry"
+      },
+      "description": "Einen offenen oder laufenden Eintrag auswählen und auf Erledigt setzen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "eintraege",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:erledigt"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `eintrag-erledigen` — Eintrag erledigen\nEinen offenen oder laufenden Eintrag auswählen und auf Erledigt setzen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useEintragErledigenFlow } from '@/lib/journey/flows/EintragErledigen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `eintraege`: `{...flow.picks.eintraege.select} {...flow.pick('eintraege')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offenen Eintrag auswählen\n2. Status prüfen\n3. Als erledigt markieren\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `eintraege`:\n    - `status`: fixed value `erledigt` — set it in the plan step's values, never ask\n\n## Reads\n- `eintraege` columns titel, datum, kategorie, status\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Erledigt zurücknehmen“ sets status=offen\n- shows: `eintraege.titel`, `eintraege.status`\n- next flows to offer: `eintrag-erfassen`\n\n## Never write these — another flow or a tool owns them\n- `eintraege.titel` (owner: intent `eintrag-erfassen`)\n- `eintraege.datum` (owner: intent `eintrag-erfassen`)\n- `eintraege.kategorie` (owner: intent `eintrag-erfassen`)\n- `eintraege.beschreibung` (owner: intent `eintrag-erfassen`)\n- `eintraege.kontakt_vorname` (owner: intent `eintrag-erfassen`)\n- `eintraege.kontakt_nachname` (owner: intent `eintrag-erfassen`)\n- `eintraege.kontakt_email` (owner: intent `eintrag-erfassen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Einträge anlegen, bearbeiten und löschen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Einträge suchen, sortieren und filtern",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Übersicht der Einträge pro Status oder Kategorie",
+      "feature": "distribution_view"
+    },
+    {
+      "wish": "Einträge als Tabelle exportieren",
+      "feature": "csv_json_export"
+    }
+  ],
+  "ownership": {
+    "eintraege": {
+      "titel": "intent:eintrag-erfassen",
+      "datum": "intent:eintrag-erfassen",
+      "kategorie": "intent:eintrag-erfassen",
+      "beschreibung": "intent:eintrag-erfassen",
+      "kontakt_vorname": "intent:eintrag-erfassen",
+      "kontakt_nachname": "intent:eintrag-erfassen",
+      "kontakt_email": "intent:eintrag-erfassen",
+      "status": "intent:eintrag-erledigen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Offene Einträge",
+      "In Bearbeitung befindliche Einträge",
+      "Zuletzt angelegte Einträge",
+      "Anzahl Einträge je Kategorie"
+    ],
+    "hints": [
+      "Der Wunsch war sehr knapp, daher bewusst nur die Grundverwaltung ohne eigene Abläufe."
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

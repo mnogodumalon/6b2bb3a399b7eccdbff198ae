@@ -1,0 +1,10 @@
+{
+  "EintraegeDialog.tsx": {
+    "titel": "z. B. Angebot nachfassen",
+    "datum": "Wann war der Eintrag?",
+    "beschreibung": "Worum geht es?",
+    "kontakt_vorname": "z. B. Anna",
+    "kontakt_nachname": "z. B. Müller",
+    "kontakt_email": "z. B. anna@beispiel.de"
+  }
+}
